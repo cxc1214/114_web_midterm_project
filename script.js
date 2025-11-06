@@ -7,30 +7,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const grid = 20;
     const validKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'];
     const imageOverlay = document.getElementById('imageOverlay');
-    const scoresound  = new Audio('audio/scoresound.mp3');
-    scoresound.volume = 0.3;
-    const BGM = new Audio('audio/沙威瑪.mp3');
-    const gameoverSound =  new Audio('audio/gameover.mp3');
-    BGM.volume = 0.1;
-    gameoverSound.volume = .3
+
     
-    const snakeBodyImg = new Image();
-    snakeBodyImg.src = 'image/snake/body/body.png'; 
-    const FoodImg = new Image();
-    FoodImg.src = 'image/food/Food.png'; 
-    const snakeheadImg = new Image();
-    snakeheadImg.src = 'image/snake/head/head.png'; 
-
-    const pageBackground = document.querySelector('.page-background');
-
-    const BGM_LOOP_START_TIME = 3.3; 
-    const BGM_LOOP_END_TIME = 76;
+    let BGM = new Audio('audio/沙威瑪.mp3');BGM.volume = 0.1;
+    let BGM_LOOP_START_TIME = 3.3; 
+    let BGM_LOOP_END_TIME = 76;
     BGM.addEventListener('timeupdate', function() {
-
         if (this.currentTime >= BGM_LOOP_END_TIME) {
             this.currentTime = BGM_LOOP_START_TIME;
         }
     });
+    let scoresound  = new Audio('audio/scoresound.mp3');scoresound.volume = 0.3;
+    let gameoverSound =  new Audio('audio/gameover.mp3');gameoverSound.volume = .3
+    let snakeBodyImg = new Image();snakeBodyImg.src = 'image/snake/body/body.png';
+    let FoodImg = new Image();FoodImg.src = 'image/food/Food.png';
+    let snakeheadImg = new Image();snakeheadImg.src = 'image/snake/head/head.png'; 
+    
+
+    const pageBackground = document.querySelector('.page-background');
+
+ 
+ 
     let count = 0;
     let snake = [{x: 120, y: 220}, {x: 100, y: 220}, {x: 80, y: 220}];
     let dx = grid;
@@ -39,15 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let running = false; 
     let waitingForKey = false;
     let isInputLocked = false;
-
-    function getRandomFood() {
-        food.x = Math.floor(Math.random() * (canvas.width / grid)) * grid;
-        food.y = Math.floor(Math.random() * (canvas.height / grid)) * grid;
-    }
     function getFirstFood() {
         food.x = 300;
         food.y = 220;
     }
+    function getRandomFood() {
+        food.x = Math.floor(Math.random() * (canvas.width / grid)) * grid;
+        food.y = Math.floor(Math.random() * (canvas.height / grid)) * grid;
+    }
+
 
     getFirstFood();
     
@@ -55,17 +52,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (waitingForKey) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            // ctx.fillStyle = 'red';
             ctx.drawImage(FoodImg,food.x, food.y, grid, grid);
-           // ctx.drawImage(snakeHeadImg, snake[0].x, snake[0].y, grid, grid);
-            // ctx.fillRectfood.x, food.y, grid, grid);
-            // ctx.fillStyle = 'lime';
             ctx.drawImage(snakeheadImg, snake[0].x, snake[0].y, grid, grid);
-
-        // 2. 迴圈只畫身體 (從索引 1 開始)
-        for (let i = 1; i < snake.length; i++) {
-            ctx.drawImage(snakeBodyImg, snake[i].x, snake[i].y, grid, grid);
-        }
+            for (let i = 1; i < snake.length; i++) {
+                ctx.drawImage(snakeBodyImg, snake[i].x, snake[i].y, grid, grid);
+            }
             requestAnimationFrame(gameLoop);
             return;
         }
@@ -109,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ctx.drawImage(snakeheadImg, snake[0].x, snake[0].y, grid, grid);
 
-        // 2. 迴圈只畫身體 (從索引 1 開始)
+
         for (let i = 1; i < snake.length; i++) {
             ctx.drawImage(snakeBodyImg, snake[i].x, snake[i].y, grid, grid);
         }
@@ -150,12 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.removeEventListener('keydown', startOnKey);
         }
     }
-    //     waitingForKey = true;
 
-    //    running = true;
-    //    requestAnimationFrame(gameLoop);
-        // running = true;  
-        // requestAnimationFrame(gameLoop);
+
          document.addEventListener('keydown', startOnKey);
     });
 
@@ -168,10 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
         pageBackground.style.opacity = '0';
         gameoverSound.play();
         gameoverSound.currentTime = 0;
-    alert('遊戲結束！你的分數是: ' + (snake.length - 3));
-    //window.location.reload();
-    running = false;
-    canvas.style.display = 'none';
+        alert('遊戲結束！你的分數是: ' + (snake.length - 3));
+        //window.location.reload();
+        running = false;
+        canvas.style.display = 'none';
     
     scoreSumitForm.style.display = 'block';
 }
